@@ -1,0 +1,918 @@
+// =============================================================================
+// Tema nemesis — IST Cumandá (licenciaturas y maestrías).
+// Estilo elegante y académico sobre Boost (Moodle 5.3). Va después del preset de Boost.
+// Clases propias con prefijo "nm-" para no chocar con Moodle.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Fuentes de la marca (incluidas en el tema: no dependen de servicios externos).
+// Poppins para la interfaz; Playfair Display solo para los títulos grandes.
+// -----------------------------------------------------------------------------
+@each $peso in 300, 400, 500, 600, 700 {
+    @font-face {
+        font-family: "Poppins";
+        font-style: normal;
+        font-weight: $peso;
+        font-display: swap;
+        src: url("[[font:theme|poppins-#{$peso}.woff2]]") format("woff2");
+    }
+}
+
+@font-face {
+    font-family: "Playfair Display";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("[[font:theme|playfairdisplay-variable.woff2]]") format("woff2");
+}
+
+:root {
+    --nm-morado: #{$nm-morado};
+    --nm-morado-profundo: #{$nm-morado-profundo};
+    --nm-naranja: #{$nm-naranja};
+    --nm-verde: #{$nm-verde};
+    --nm-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --nm-sombra: 0 18px 40px -22px rgba(36, 21, 43, .45);
+    --nm-sombra-suave: 0 8px 24px -18px rgba(36, 21, 43, .35);
+    --nm-radio: 1.25rem;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, .h1, .h2, .h3 {
+    letter-spacing: -.01em;
+}
+
+// -----------------------------------------------------------------------------
+// Elementos generales: barra superior, botones, tarjetas, formularios.
+// -----------------------------------------------------------------------------
+.navbar.fixed-top {
+    border-bottom: 1px solid $nm-borde;
+    box-shadow: 0 6px 20px -18px rgba(36, 21, 43, .5);
+
+    .navbar-brand .logo {
+        max-height: 36px;
+    }
+}
+
+.primary-navigation .navigation .nav-link {
+    font-weight: 500;
+}
+
+.btn {
+    font-weight: 500;
+}
+
+.btn-primary {
+    box-shadow: 0 8px 18px -12px rgba($nm-morado, .9);
+}
+
+.card {
+    border-color: $nm-borde;
+}
+
+.dashboard-card {
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--nm-sombra);
+    }
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: $nm-morado-claro;
+    box-shadow: 0 0 0 .2rem rgba($nm-morado, .15);
+}
+
+a:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid rgba($nm-naranja, .7);
+    outline-offset: 2px;
+}
+
+// En las páginas con diseño propio el título de Moodle (h1) sigue en la página para los
+// lectores de pantalla, pero no se ve: la cabecera del tema ya lo muestra.
+.nemesis-landing,
+.nemesis-dashboard,
+.nemesis-course {
+    #page-header .page-context-header {
+        @include visually-hidden;
+    }
+}
+
+// Pequeño rótulo en mayúsculas sobre los títulos.
+.nm-eyebrow {
+    display: inline-block;
+    margin-bottom: .75rem;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: $nm-naranja;
+}
+
+.nm-eyebrow--marca {
+    color: $nm-morado;
+}
+
+.nm-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: .25rem .65rem;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: rgba($nm-verde, .16);
+    color: $nm-verde-oscuro;
+}
+
+.nm-chip--maestria {
+    background: rgba($nm-morado, .12);
+    color: $nm-morado;
+}
+
+.nm-chip--neutro {
+    background: $nm-fondo;
+    color: $nm-gris;
+    border: 1px solid $nm-borde;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.nm-btn-solid {
+    padding: .8rem 1.6rem;
+    border: 0;
+    border-radius: 999px;
+    font-weight: 600;
+    background: $nm-naranja;
+    color: $nm-morado-noche;
+
+    &:hover,
+    &:focus {
+        background: lighten($nm-naranja, 6%);
+        color: $nm-morado-noche;
+    }
+}
+
+.nm-btn-ghost {
+    padding: .8rem 1.6rem;
+    border: 1px solid rgba(#fff, .55);
+    border-radius: 999px;
+    color: #fff;
+
+    &:hover,
+    &:focus {
+        background: rgba(#fff, .1);
+        color: #fff;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Portada pública.
+// -----------------------------------------------------------------------------
+.nm-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    min-height: 400px;
+    margin: 1rem 0 1.5rem;
+    border-radius: var(--nm-radio);
+    color: #fff;
+    background-color: $nm-morado-noche;
+    background-image: var(--nm-img);
+    background-position: center 30%;
+    background-size: cover;
+
+    // Velo morado para que el texto se lea sobre cualquier foto.
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(100deg, rgba($nm-morado-noche, .95) 0%, rgba($nm-morado-profundo, .85) 42%, rgba($nm-morado, .2) 100%);
+    }
+
+    @include media-breakpoint-up(lg) {
+        min-height: 480px;
+    }
+}
+
+// El triángulo del logo del instituto, como trazo de fondo.
+.nm-hero__monte {
+    position: absolute;
+    right: -40px;
+    bottom: -30px;
+    z-index: -1;
+    width: 340px;
+    height: 300px;
+    opacity: .28;
+    background: linear-gradient(135deg, $nm-verde 0%, $nm-naranja 100%);
+    clip-path: polygon(evenodd, 50% 0%, 100% 100%, 0% 100%, 50% 0%, 50% 16%, 12% 93%, 88% 93%, 50% 16%);
+
+    @include media-breakpoint-down(md) {
+        display: none;
+    }
+}
+
+.nm-hero__content {
+    max-width: 680px;
+    padding: 2.5rem 1.5rem;
+
+    @include media-breakpoint-up(lg) {
+        padding: 4rem 3.5rem;
+    }
+}
+
+.nm-hero__title {
+    margin-bottom: 1rem;
+    font-family: var(--nm-serif);
+    font-weight: 600;
+    font-size: clamp(2rem, calc(1.2rem + 2.6vw), 3.25rem);
+    line-height: 1.1;
+    color: #fff;
+    text-wrap: balance;
+}
+
+.nm-hero__lead {
+    max-width: 56ch;
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(#fff, .86);
+}
+
+.nm-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.nm-features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2.75rem;
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.nm-feature {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border: 1px solid $nm-borde;
+    border-radius: 1rem;
+    background: #fff;
+    transition: transform .25s ease, box-shadow .25s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--nm-sombra-suave);
+    }
+}
+
+.nm-feature__icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba($nm-morado, .09);
+    color: $nm-morado;
+
+    svg {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+.nm-feature__title {
+    margin: 0 0 .3rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: $nm-morado-profundo;
+}
+
+.nm-feature__text {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.55;
+    color: $nm-gris;
+}
+
+.nm-section-head {
+    margin-bottom: 1.25rem;
+
+    h2 {
+        margin: 0;
+        font-family: var(--nm-serif);
+        font-size: clamp(1.5rem, calc(1.1rem + 1.2vw), 2.1rem);
+        color: $nm-morado-profundo;
+    }
+}
+
+.nm-programs-section {
+    margin-bottom: 2.5rem;
+    scroll-margin-top: 80px;
+}
+
+.nm-programs {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include media-breakpoint-up(xl) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.nm-program {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid $nm-borde;
+    border-radius: 1rem;
+    background: #fff;
+    transition: transform .25s ease, box-shadow .25s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--nm-sombra);
+    }
+}
+
+.nm-program__media {
+    position: relative;
+    aspect-ratio: unquote("16 / 9");
+    background-color: $nm-morado-profundo;
+    background-position: center;
+    background-size: cover;
+
+    .nm-chip {
+        position: absolute;
+        top: .85rem;
+        left: .85rem;
+        background: rgba(#fff, .94);
+        color: $nm-verde-oscuro;
+    }
+
+    .nm-chip--maestria {
+        color: $nm-morado;
+    }
+}
+
+.nm-program__media--vacia {
+    display: grid;
+    place-items: center;
+    background-image: radial-gradient(120% 120% at 100% 0%, rgba($nm-verde, .45) 0%, transparent 50%),
+        linear-gradient(135deg, $nm-morado-profundo 0%, $nm-morado 100%);
+}
+
+.nm-program__inicial {
+    font-family: var(--nm-serif);
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: rgba(#fff, .9);
+}
+
+.nm-program__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .4rem;
+    padding: 1.25rem 1.35rem 1.4rem;
+}
+
+.nm-program__title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: $nm-morado-profundo;
+}
+
+.nm-program__meta {
+    margin: 0;
+    font-size: .8rem;
+    font-weight: 500;
+    color: $nm-morado;
+}
+
+.nm-program__text {
+    margin: 0;
+    font-size: .88rem;
+    line-height: 1.55;
+    color: $nm-gris;
+}
+
+.nm-program__link {
+    margin-top: auto;
+    padding-top: .5rem;
+    font-size: .88rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    span {
+        display: inline-block;
+        transition: transform .2s ease;
+    }
+
+    &:hover span {
+        transform: translateX(3px);
+    }
+}
+
+.nm-contact {
+    display: grid;
+    gap: 1.5rem;
+    margin: 2.5rem 0 1rem;
+    padding: 2rem 1.5rem;
+    border-radius: var(--nm-radio);
+    color: #fff;
+    background: radial-gradient(90% 140% at 0% 100%, rgba($nm-verde, .22) 0%, transparent 55%), $nm-morado-profundo;
+
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: minmax(240px, 1fr) 2fr;
+        align-items: center;
+        padding: 2.5rem 3rem;
+    }
+
+    h2 {
+        margin: 0 0 .5rem;
+        font-family: var(--nm-serif);
+        font-size: clamp(1.5rem, calc(1.1rem + 1vw), 2rem);
+        color: #fff;
+    }
+
+    p {
+        margin: 0;
+        color: rgba(#fff, .78);
+    }
+}
+
+.nm-contact__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: .75rem;
+}
+
+.nm-contact__item {
+    display: flex;
+    gap: .8rem;
+    align-items: flex-start;
+    padding: .95rem 1rem;
+    border: 1px solid rgba(#fff, .12);
+    border-radius: .9rem;
+    background: rgba(#fff, .06);
+    color: #fff;
+    text-decoration: none;
+    transition: background .2s ease;
+
+}
+
+.nm-contact__item--enlace {
+    &:hover,
+    &:focus {
+        background: rgba(#fff, .13);
+        color: #fff;
+    }
+}
+
+.nm-contact__icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba($nm-naranja, .18);
+    color: $nm-naranja;
+
+    svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.nm-contact__text {
+    min-width: 0;
+
+    small {
+        display: block;
+        margin-bottom: .1rem;
+        font-size: .68rem;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: rgba(#fff, .62);
+    }
+
+    span {
+        font-weight: 500;
+        overflow-wrap: anywhere;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Tablero del estudiante.
+// -----------------------------------------------------------------------------
+.nm-welcome {
+    display: grid;
+    gap: 1.5rem;
+    margin: 1rem 0 1.5rem;
+    padding: 1.75rem 1.5rem;
+    border-radius: var(--nm-radio);
+    color: #fff;
+    background: radial-gradient(110% 140% at 100% 0%, rgba($nm-verde, .32) 0%, transparent 46%),
+        linear-gradient(120deg, $nm-morado-noche 0%, $nm-morado-profundo 45%, $nm-morado 100%);
+
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: 1.3fr 1fr;
+        align-items: center;
+        padding: 2.25rem 2.5rem;
+    }
+}
+
+.nm-welcome__title {
+    margin: 0 0 .4rem;
+    font-family: var(--nm-serif);
+    font-size: clamp(1.6rem, calc(1.2rem + 1.4vw), 2.4rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: #fff;
+
+    span {
+        color: $nm-naranja;
+    }
+}
+
+.nm-welcome__lead {
+    margin: 0;
+    color: rgba(#fff, .82);
+}
+
+.nm-quick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+
+    a {
+        display: flex;
+        gap: .6rem;
+        align-items: center;
+        padding: .85rem 1rem;
+        border: 1px solid rgba(#fff, .16);
+        border-radius: .9rem;
+        background: rgba(#fff, .09);
+        color: #fff;
+        font-size: .9rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background .2s ease, transform .2s ease;
+
+        &:hover,
+        &:focus {
+            background: rgba(#fff, .17);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+    }
+
+    span {
+        display: grid;
+        flex: 0 0 22px;
+        color: $nm-naranja;
+    }
+
+    svg {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Página principal del curso.
+// -----------------------------------------------------------------------------
+.nm-course-hero {
+    display: grid;
+    overflow: hidden;
+    margin: 1rem 0 1.25rem;
+    border: 1px solid $nm-borde;
+    border-radius: var(--nm-radio);
+    background: #fff;
+    box-shadow: var(--nm-sombra-suave);
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: minmax(220px, 34%) 1fr;
+    }
+}
+
+.nm-course-hero__media {
+    position: relative;
+    min-height: 170px;
+    background-color: $nm-morado-profundo;
+    background-position: center;
+    background-size: cover;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 45%, rgba($nm-morado-noche, .35) 100%);
+    }
+}
+
+.nm-course-hero__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .55rem;
+    padding: 1.5rem 1.75rem;
+
+    .nm-eyebrow {
+        margin-bottom: 0;
+    }
+}
+
+.nm-course-hero__title {
+    margin: 0;
+    font-family: var(--nm-serif);
+    font-size: clamp(1.4rem, calc(1.1rem + 1vw), 2.05rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: $nm-morado-profundo;
+    text-wrap: balance;
+}
+
+.nm-course-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    align-items: center;
+    font-size: .85rem;
+    color: $nm-gris;
+}
+
+.nm-course-hero__dates {
+    display: inline-flex;
+    gap: .4rem;
+    align-items: center;
+
+    svg {
+        width: 16px;
+        height: 16px;
+        color: $nm-morado;
+    }
+}
+
+.nm-progress {
+    max-width: 420px;
+    margin-top: .35rem;
+}
+
+.nm-progress__label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: .35rem;
+    font-size: .8rem;
+    color: $nm-gris;
+
+    strong {
+        color: $nm-verde-oscuro;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.nm-progress__bar {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: $nm-borde;
+}
+
+.nm-progress__fill {
+    width: var(--nm-progreso, 0%);
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, $nm-verde 0%, $nm-verde-oscuro 100%);
+}
+
+// -----------------------------------------------------------------------------
+// Inicio de sesión (pantalla dividida de Moodle 5.3: panel de marca + formulario).
+// -----------------------------------------------------------------------------
+.pagelayout-login {
+    .login-layout-left {
+        position: relative;
+        overflow: hidden;
+        padding: 0;
+        background: $nm-morado-noche;
+    }
+
+    .nm-login-panel {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 2.75rem 3.25rem;
+        color: #fff;
+        background-color: $nm-morado-noche;
+        background-image: linear-gradient(160deg, rgba($nm-morado-noche, .93) 0%, rgba($nm-morado-profundo, .86) 55%, rgba($nm-morado, .55) 100%),
+            var(--nm-img);
+        background-position: center;
+        background-size: cover;
+    }
+
+    .nm-login-panel__brand {
+        display: flex;
+        gap: .85rem;
+        align-items: center;
+        font-weight: 600;
+        letter-spacing: .02em;
+
+        img {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+        }
+    }
+
+    .nm-login-panel__title {
+        max-width: 16ch;
+        margin-bottom: 1rem;
+        font-family: var(--nm-serif);
+        font-size: clamp(2rem, calc(1.3rem + 1.6vw), 2.9rem);
+        font-weight: 600;
+        line-height: 1.12;
+        color: #fff;
+        text-wrap: balance;
+    }
+
+    .nm-login-panel__text {
+        max-width: 44ch;
+        color: rgba(#fff, .84);
+
+        a {
+            color: $nm-naranja;
+        }
+    }
+
+    .nm-login-panel__points {
+        display: grid;
+        gap: .8rem;
+        margin: 2rem 0 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: flex;
+            gap: .7rem;
+            align-items: center;
+            font-weight: 500;
+
+            &::before {
+                content: "";
+                flex: 0 0 8px;
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: $nm-naranja;
+                box-shadow: 0 0 0 4px rgba($nm-naranja, .22);
+            }
+        }
+    }
+
+    .nm-login-panel__foot {
+        margin: 0;
+        font-size: .8rem;
+        color: rgba(#fff, .6);
+    }
+
+    .login-layout-right {
+        background: #fff;
+    }
+
+    .loginform {
+        max-width: 400px;
+        margin-inline: auto;
+
+        h1 {
+            font-family: var(--nm-serif);
+            color: $nm-morado-profundo;
+        }
+
+        .form-control {
+            padding-top: .7rem;
+            padding-bottom: .7rem;
+            border-radius: .6rem;
+        }
+
+        #loginbtn {
+            padding: .75rem;
+            border-radius: .6rem;
+            font-weight: 600;
+        }
+
+        #loginlogo img {
+            max-height: 84px;
+        }
+    }
+
+    // En pantallas grandes el logo ya está en el panel de marca.
+    @include media-breakpoint-up(lg) {
+        #loginlogo {
+            display: none !important; // stylelint-disable-line declaration-no-important
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Movimiento: entrada suave de las cabeceras y tarjetas.
+// -----------------------------------------------------------------------------
+@keyframes nm-subir {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.nm-hero__content > *,
+.nm-welcome__text > *,
+.nm-login-panel__body > *,
+.nm-course-hero__body > * {
+    animation: nm-subir .7s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@for $i from 2 through 5 {
+    .nm-hero__content > :nth-child(#{$i}),
+    .nm-welcome__text > :nth-child(#{$i}),
+    .nm-login-panel__body > :nth-child(#{$i}),
+    .nm-course-hero__body > :nth-child(#{$i}) {
+        animation-delay: #{($i - 1) * .08}s;
+    }
+}
+
+.nm-feature,
+.nm-program,
+.nm-quick a {
+    animation: nm-subir .6s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@for $i from 2 through 6 {
+    .nm-feature:nth-child(#{$i}),
+    .nm-program:nth-child(#{$i}),
+    .nm-quick a:nth-child(#{$i}) {
+        animation-delay: #{($i - 1) * .07}s;
+    }
+}
+
+.nm-progress__fill {
+    animation: nm-llenar 1s cubic-bezier(.2, .7, .2, 1) both .2s;
+}
+
+@keyframes nm-llenar {
+    from {
+        width: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nm-hero__content > *,
+    .nm-welcome__text > *,
+    .nm-login-panel__body > *,
+    .nm-course-hero__body > *,
+    .nm-feature,
+    .nm-program,
+    .nm-quick a,
+    .nm-progress__fill {
+        animation: none !important; // stylelint-disable-line declaration-no-important
+    }
+
+    .nm-feature,
+    .nm-program,
+    .nm-quick a,
+    .dashboard-card {
+        transition: none !important; // stylelint-disable-line declaration-no-important
+    }
+}

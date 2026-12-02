@@ -1,0 +1,102 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_nemesis/portada
+
+    Portada pública: presentación, beneficios y programas (los datos vienen de
+    theme_nemesis\local\contenido::portada). Todos los textos se escapan.
+
+    Example context (json):
+    {
+        "etiqueta": "Licenciaturas y Maestrías",
+        "titulo": "Educación superior con visión de futuro",
+        "subtitulo": "Tus clases, recursos y evaluaciones en un solo lugar.",
+        "boton": "Ingresar al aula virtual",
+        "imagen": "https://example.com/portada.jpg",
+        "logueado": false,
+        "loginurl": "https://example.com/login/index.php",
+        "miareaurl": "https://example.com/my/",
+        "beneficios": [{"titulo": "Aprende a tu ritmo", "texto": "Acceso 24/7.", "esreloj": true}],
+        "hayprogramas": true,
+        "programas": [{"titulo": "Licenciatura en Educación", "tipo": "Licenciatura", "esmaestria": false,
+            "meta": "En línea · 4 años", "descripcion": "Descripción", "enlace": "", "imagen": null, "inicial": "L"}]
+    }
+}}
+<section class="nm-hero" style="--nm-img: url('{{imagen}}');" aria-labelledby="nm-hero-titulo">
+    <div class="nm-hero__monte" aria-hidden="true"></div>
+    <div class="nm-hero__content">
+        <span class="nm-eyebrow">{{etiqueta}}</span>
+        <h2 id="nm-hero-titulo" class="nm-hero__title">{{titulo}}</h2>
+        <p class="nm-hero__lead">{{subtitulo}}</p>
+        <div class="nm-hero__actions">
+            {{^logueado}}
+                <a class="btn nm-btn-solid" href="{{loginurl}}">{{boton}}</a>
+            {{/logueado}}
+            {{#logueado}}
+                <a class="btn nm-btn-solid" href="{{miareaurl}}">{{#str}}irmiarea, theme_nemesis{{/str}}</a>
+            {{/logueado}}
+            {{#hayprogramas}}
+                <a class="btn nm-btn-ghost" href="#nm-programas">{{#str}}verprogramas, theme_nemesis{{/str}}</a>
+            {{/hayprogramas}}
+        </div>
+    </div>
+</section>
+
+<section class="nm-features" aria-label="{{#str}}beneficiosaria, theme_nemesis{{/str}}">
+    {{#beneficios}}
+        <article class="nm-feature">
+            <span class="nm-feature__icon" aria-hidden="true">
+                {{#esreloj}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{/esreloj}}
+                {{#esdocente}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 19v-1a4 4 0 0 0-3-3.87"/><path d="M16 4.13a4 4 0 0 1 0 7.75"/></svg>{{/esdocente}}
+                {{#esprogreso}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>{{/esprogreso}}
+            </span>
+            <div>
+                <h3 class="nm-feature__title">{{titulo}}</h3>
+                <p class="nm-feature__text">{{texto}}</p>
+            </div>
+        </article>
+    {{/beneficios}}
+</section>
+
+{{#hayprogramas}}
+<section id="nm-programas" class="nm-programs-section" aria-labelledby="nm-programas-titulo">
+    <header class="nm-section-head">
+        <span class="nm-eyebrow nm-eyebrow--marca">{{#str}}programaseyebrow, theme_nemesis{{/str}}</span>
+        <h2 id="nm-programas-titulo">{{#str}}programastitulo, theme_nemesis{{/str}}</h2>
+    </header>
+    <div class="nm-programs">
+        {{#programas}}
+            <article class="nm-program">
+                <div class="nm-program__media{{^imagen}} nm-program__media--vacia{{/imagen}}"{{#imagen}} style="background-image: url('{{imagen}}');"{{/imagen}}>
+                    {{^imagen}}<span class="nm-program__inicial" aria-hidden="true">{{inicial}}</span>{{/imagen}}
+                    <span class="nm-chip{{#esmaestria}} nm-chip--maestria{{/esmaestria}}">{{tipo}}</span>
+                </div>
+                <div class="nm-program__body">
+                    <h3 class="nm-program__title">{{titulo}}</h3>
+                    {{#meta}}<p class="nm-program__meta">{{meta}}</p>{{/meta}}
+                    {{#descripcion}}<p class="nm-program__text">{{descripcion}}</p>{{/descripcion}}
+                    {{#enlace}}
+                        <a class="nm-program__link" href="{{enlace}}" target="_blank" rel="noopener">
+                            {{#str}}masinformacion, theme_nemesis{{/str}} <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    {{/enlace}}
+                </div>
+            </article>
+        {{/programas}}
+    </div>
+</section>
+{{/hayprogramas}}

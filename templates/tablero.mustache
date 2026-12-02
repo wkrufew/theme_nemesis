@@ -1,0 +1,50 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_nemesis/tablero
+
+    Saludo del tablero del estudiante con accesos rápidos.
+
+    Example context (json):
+    {
+        "saludo": "Buenos días",
+        "nombre": "María",
+        "fecha": "martes, 2 de diciembre de 2026",
+        "resumen": "Tienes 3 cursos activos.",
+        "atajos": [{"texto": "Mis cursos", "url": "https://example.com/my/courses.php", "escursos": true}]
+    }
+}}
+<section class="nm-welcome" aria-labelledby="nm-saludo">
+    <div class="nm-welcome__text">
+        <span class="nm-eyebrow">{{fecha}}</span>
+        <p id="nm-saludo" class="nm-welcome__title">{{saludo}}, <span>{{nombre}}</span></p>
+        <p class="nm-welcome__lead">{{resumen}}</p>
+    </div>
+    <nav class="nm-quick" aria-label="{{#str}}accesosrapidos, theme_nemesis{{/str}}">
+        {{#atajos}}
+            <a href="{{url}}">
+                <span aria-hidden="true">
+                    {{#escursos}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>{{/escursos}}
+                    {{#escalendario}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>{{/escalendario}}
+                    {{#esnotas}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14.5-1.5 7 5-3 5 3-1.5-7"/></svg>{{/esnotas}}
+                    {{#esmensajes}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>{{/esmensajes}}
+                </span>
+                {{texto}}
+            </a>
+        {{/atajos}}
+    </nav>
+</section>

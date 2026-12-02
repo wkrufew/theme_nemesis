@@ -1,0 +1,9 @@
+# Finales de línea de Linux en el repositorio (el servidor es Linux).
+* text=auto eol=lf
+
+# Binarios: nunca convertir.
+*.woff2 binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary

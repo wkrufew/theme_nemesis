@@ -1,0 +1,34 @@
+// Tema nemesis — variables de marca (IST Cumandá). Van antes del preset de Boost,
+// así reemplazan sus valores por defecto.
+
+// Colores oficiales del instituto (los mismos de Ohana y la app).
+$nm-morado:          #774884;
+$nm-morado-claro:    #A77BB5;
+$nm-morado-profundo: #3B2142;
+$nm-morado-noche:    #24152B;
+$nm-verde:           #80A037;
+$nm-verde-oscuro:    #30620F;
+$nm-naranja:         #E2A033;
+
+// Neutros con un leve tono morado (no grises puros).
+$nm-tinta:  #2A2230;
+$nm-gris:   #6B6172;
+$nm-borde:  #E8E2EC;
+$nm-fondo:  #F7F5F9;
+
+// Bootstrap / Moodle.
+$primary:   $nm-morado;
+$success:   $nm-verde-oscuro;
+$warning:   $nm-naranja;
+
+$body-bg:    $nm-fondo;
+$body-color: $nm-tinta;
+
+$font-family-sans-serif: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-weight: 600;
+
+$border-radius:    .5rem;
+$border-radius-sm: .375rem;
+$border-radius-lg: .875rem;
+
+$card-border-color: $nm-borde;
