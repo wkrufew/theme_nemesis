@@ -18,16 +18,16 @@
  * Tema nemesis: versión del plugin.
  *
  * @package    theme_nemesis
- * @copyright  2026 IST Cumandá
+ * @copyright  2026 Nemesis & Unica
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_nemesis';
-$plugin->version   = 2026120200;
+$plugin->version   = 2026120201;
 $plugin->requires  = 2026100500; // Moodle 5.3.
-$plugin->release   = '1.0.0';
+$plugin->release   = '1.1.0';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->dependencies = [
     'theme_boost' => 2026100500,

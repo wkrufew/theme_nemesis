@@ -26,16 +26,16 @@
         "leftinstructions": "",
         "nemesislogin": {
             "titulo": "Bienvenido a tu aula virtual",
-            "texto": "Licenciaturas y maestrías del IST Cumandá.",
-            "imagen": "https://example.com/portada.jpg",
-            "logo": "https://example.com/logo.png",
+            "texto": "Licenciaturas y maestrías de Nemesis & Unica.",
+            "imagen": "",
+            "logo": "https://example.com/monograma.png",
             "puntos": ["Aprende a tu ritmo", "Acompañamiento docente"],
             "anio": "2026"
         }
     }
 }}
 {{#nemesislogin}}
-<div class="nm-login-panel" style="--nm-img: url('{{imagen}}');">
+<div class="nm-login-panel{{^imagen}} nm-login-panel--sinfoto{{/imagen}}"{{#imagen}} style="--nm-img: url('{{imagen}}');"{{/imagen}}>
     <div class="nm-login-panel__brand">
         <img src="{{logo}}" alt="" width="56" height="56">
         <span>{{sitename}}</span>
@@ -52,6 +52,6 @@
             <div class="nm-login-panel__text">{{{leftinstructions}}}</div>
         {{/leftinstructions}}
     </div>
-    <p class="nm-login-panel__foot">&copy; {{anio}} IST Cumandá</p>
+    <p class="nm-login-panel__foot">&copy; {{anio}} {{sitename}}</p>
 </div>
 {{/nemesislogin}}

@@ -23,7 +23,7 @@
  * Los demás layouts (columns1, embedded, secure, maintenance) se toman de Boost.
  *
  * @package    theme_nemesis
- * @copyright  2026 IST Cumandá
+ * @copyright  2026 Nemesis & Unica
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

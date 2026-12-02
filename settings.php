@@ -20,7 +20,7 @@
  * Los textos que se dejan vacíos usan el texto por defecto del idioma.
  *
  * @package    theme_nemesis
- * @copyright  2026 IST Cumandá
+ * @copyright  2026 Nemesis & Unica
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

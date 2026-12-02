@@ -1,25 +1,27 @@
-// Tema nemesis — variables de marca (IST Cumandá). Van antes del preset de Boost,
+// Tema nemesis — variables de marca (Nemesis & Unica). Van antes del preset de Boost,
 // así reemplazan sus valores por defecto.
 
-// Colores oficiales del instituto (los mismos de Ohana y la app).
-$nm-morado:          #774884;
-$nm-morado-claro:    #A77BB5;
-$nm-morado-profundo: #3B2142;
-$nm-morado-noche:    #24152B;
-$nm-verde:           #80A037;
-$nm-verde-oscuro:    #30620F;
-$nm-naranja:         #E2A033;
+// Azul marino del logo y dorado como acento.
+$nm-azul:          #063370;
+$nm-azul-claro:    #6F8DBA;
+$nm-azul-profundo: #0A2550;
+$nm-azul-noche:    #061A38;
+$nm-dorado:        #C9A24B;
+$nm-dorado-claro:  #E2C580;
+// Dorado oscuro: para texto dorado sobre fondo blanco (el dorado normal no se lee bien ahí).
+$nm-dorado-oscuro: #86661F;
+$nm-exito:         #2E7D4F;
 
-// Neutros con un leve tono morado (no grises puros).
-$nm-tinta:  #2A2230;
-$nm-gris:   #6B6172;
-$nm-borde:  #E8E2EC;
-$nm-fondo:  #F7F5F9;
+// Neutros con un leve tono azul (no grises puros).
+$nm-tinta:  #1B2433;
+$nm-gris:   #5C6577;
+$nm-borde:  #E1E6EE;
+$nm-fondo:  #F5F7FA;
 
 // Bootstrap / Moodle.
-$primary:   $nm-morado;
-$success:   $nm-verde-oscuro;
-$warning:   $nm-naranja;
+$primary:   $nm-azul;
+$success:   $nm-exito;
+$warning:   $nm-dorado;
 
 $body-bg:    $nm-fondo;
 $body-color: $nm-tinta;

@@ -26,7 +26,7 @@
         "titulo": "Educación superior con visión de futuro",
         "subtitulo": "Tus clases, recursos y evaluaciones en un solo lugar.",
         "boton": "Ingresar al aula virtual",
-        "imagen": "https://example.com/portada.jpg",
+        "imagen": "",
         "logueado": false,
         "loginurl": "https://example.com/login/index.php",
         "miareaurl": "https://example.com/my/",
@@ -36,8 +36,8 @@
             "meta": "En línea · 4 años", "descripcion": "Descripción", "enlace": "", "imagen": null, "inicial": "L"}]
     }
 }}
-<section class="nm-hero" style="--nm-img: url('{{imagen}}');" aria-labelledby="nm-hero-titulo">
-    <div class="nm-hero__monte" aria-hidden="true"></div>
+<section class="nm-hero{{^imagen}} nm-hero--sinfoto{{/imagen}}"{{#imagen}} style="--nm-img: url('{{imagen}}');"{{/imagen}} aria-labelledby="nm-hero-titulo">
+    <div class="nm-hero__monograma" aria-hidden="true"></div>
     <div class="nm-hero__content">
         <span class="nm-eyebrow">{{etiqueta}}</span>
         <h2 id="nm-hero-titulo" class="nm-hero__title">{{titulo}}</h2>

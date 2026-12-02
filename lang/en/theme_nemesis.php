@@ -18,7 +18,7 @@
  * Nemesis theme: English strings (required by Moodle).
  *
  * @package    theme_nemesis
- * @copyright  2026 IST Cumandá
+ * @copyright  2026 Nemesis & Unica
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -34,15 +34,15 @@ $string['beneficiosaria'] = 'Why study with us';
 $string['beneficiotexto'] = 'Text';
 $string['beneficiotitulo'] = 'Title';
 $string['brandcolor'] = 'Brand colour';
-$string['brandcolor_desc'] = 'Colour of buttons and links. Empty = official IST Cumandá purple (#774884).';
-$string['choosereadme'] = 'IST Cumandá theme for bachelor and master programmes: elegant and academic, with the institute branding. Based on Boost.';
+$string['brandcolor_desc'] = 'Colour of buttons and links. Empty = brand navy blue (#063370).';
+$string['choosereadme'] = 'Nemesis & Unica theme for bachelor and master programmes: elegant and academic, in navy blue and gold. Based on Boost.';
 $string['configtitle'] = 'Nemesis';
 $string['contactoeyebrow'] = 'Contact';
 $string['contactohorario_desc'] = 'For example: Monday to Friday, 08:00 to 17:00. Empty = not shown.';
 $string['contactotexto'] = 'Contact band text';
 $string['contactotitulo'] = 'Contact band title';
-$string['contactovacio'] = 'Empty = official institute data. Type a hyphen (-) to hide it.';
-$string['contactowhatsapp_desc'] = 'Number with country code, digits only (e.g. 593984897818). Empty = official number; a hyphen (-) hides it.';
+$string['contactovacio'] = 'Empty = not shown.';
+$string['contactowhatsapp_desc'] = 'Number with country code, digits only (e.g. 593991234567). Empty = not shown.';
 $string['correo'] = 'Email';
 $string['cursosactivos'] = 'You have {$a} active courses. Keep going!';
 $string['def_beneficio1texto'] = 'Access your classes, materials and recordings 24 hours a day, from any device.';
@@ -55,22 +55,22 @@ $string['def_contactotexto'] = 'Write to us or visit us: we help you with your a
 $string['def_contactotitulo'] = 'Any questions?';
 $string['def_heroboton'] = 'Log in to the virtual classroom';
 $string['def_heroetiqueta'] = 'Bachelor and Master programmes';
-$string['def_herosubtitulo'] = 'Your classes, resources and assessments in one place, backed by the Instituto Superior Tecnológico Cumandá.';
+$string['def_herosubtitulo'] = 'Your classes, resources and assessments in one place, available whenever you need them.';
 $string['def_herotitulo'] = 'Higher education with a vision for the future';
-$string['def_logintexto'] = 'Bachelor and master programmes of the Instituto Superior Tecnológico Cumandá. Log in with your username and password.';
+$string['def_logintexto'] = 'Bachelor and master programmes of Nemesis & Unica. Log in with your username and password.';
 $string['def_logintitulo'] = 'Welcome to your virtual classroom';
 $string['direccion'] = 'Address';
 $string['escribenos'] = 'Message us on WhatsApp';
 $string['heroboton'] = 'Login button text';
 $string['heroetiqueta'] = 'Label above the title';
 $string['heroimage'] = 'Front page image';
-$string['heroimage_desc'] = 'Background photo of the front page presentation (1600×900 or larger recommended). Empty = institute graduation photo.';
+$string['heroimage_desc'] = 'Background photo of the front page presentation (1600×900 or larger recommended). Empty = navy background with the monogram.';
 $string['herosubtitulo'] = 'Presentation text';
 $string['herotitulo'] = 'Main title';
 $string['horario'] = 'Opening hours';
 $string['irmiarea'] = 'Go to my dashboard';
 $string['loginbackgroundimage'] = 'Login image';
-$string['loginbackgroundimage_desc'] = 'Background photo of the login welcome panel. Empty = the same photo as the front page.';
+$string['loginbackgroundimage_desc'] = 'Background photo of the login welcome panel. Empty = the front page photo; if there is none either, navy background with the monogram.';
 $string['logintexto'] = 'Welcome text';
 $string['logintitulo'] = 'Welcome title';
 $string['masinformacion'] = 'More information';
@@ -81,7 +81,7 @@ $string['programaduracion'] = 'Duration';
 $string['programaduracion_desc'] = 'For example: 4 years, 2 years.';
 $string['programaencabezado'] = 'Programme {$a}';
 $string['programaenlace'] = '"More information" link';
-$string['programaenlace_desc'] = 'Optional. For example, the programme page on the institute website.';
+$string['programaenlace_desc'] = 'Optional. For example, the programme page on your website.';
 $string['programaimagen'] = 'Image';
 $string['programaimagen_desc'] = 'Optional (800×450 recommended). Without an image, a background with the programme initial is shown.';
 $string['programamodalidad'] = 'Modality';

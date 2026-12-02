@@ -20,7 +20,7 @@ namespace theme_nemesis\privacy;
  * El tema no guarda datos personales (las preferencias de los paneles son de Boost).
  *
  * @package    theme_nemesis
- * @copyright  2026 IST Cumandá
+ * @copyright  2026 Nemesis & Unica
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements \core_privacy\local\metadata\null_provider {

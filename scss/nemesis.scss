@@ -1,5 +1,5 @@
 // =============================================================================
-// Tema nemesis — IST Cumandá (licenciaturas y maestrías).
+// Tema nemesis — Nemesis & Unica (licenciaturas y maestrías).
 // Estilo elegante y académico sobre Boost (Moodle 5.3). Va después del preset de Boost.
 // Clases propias con prefijo "nm-" para no chocar con Moodle.
 // =============================================================================
@@ -27,13 +27,12 @@
 }
 
 :root {
-    --nm-morado: #{$nm-morado};
-    --nm-morado-profundo: #{$nm-morado-profundo};
-    --nm-naranja: #{$nm-naranja};
-    --nm-verde: #{$nm-verde};
+    --nm-azul: #{$nm-azul};
+    --nm-azul-profundo: #{$nm-azul-profundo};
+    --nm-dorado: #{$nm-dorado};
     --nm-serif: "Playfair Display", Georgia, "Times New Roman", serif;
-    --nm-sombra: 0 18px 40px -22px rgba(36, 21, 43, .45);
-    --nm-sombra-suave: 0 8px 24px -18px rgba(36, 21, 43, .35);
+    --nm-sombra: 0 18px 40px -22px rgba(6, 26, 56, .45);
+    --nm-sombra-suave: 0 8px 24px -18px rgba(6, 26, 56, .35);
     --nm-radio: 1.25rem;
 }
 
@@ -51,7 +50,7 @@ h1, h2, h3, .h1, .h2, .h3 {
 // -----------------------------------------------------------------------------
 .navbar.fixed-top {
     border-bottom: 1px solid $nm-borde;
-    box-shadow: 0 6px 20px -18px rgba(36, 21, 43, .5);
+    box-shadow: 0 6px 20px -18px rgba(6, 26, 56, .5);
 
     .navbar-brand .logo {
         max-height: 36px;
@@ -67,7 +66,7 @@ h1, h2, h3, .h1, .h2, .h3 {
 }
 
 .btn-primary {
-    box-shadow: 0 8px 18px -12px rgba($nm-morado, .9);
+    box-shadow: 0 8px 18px -12px rgba($nm-azul, .9);
 }
 
 .card {
@@ -87,13 +86,13 @@ h1, h2, h3, .h1, .h2, .h3 {
 
 .form-control:focus,
 .form-select:focus {
-    border-color: $nm-morado-claro;
-    box-shadow: 0 0 0 .2rem rgba($nm-morado, .15);
+    border-color: $nm-azul-claro;
+    box-shadow: 0 0 0 .2rem rgba($nm-azul, .15);
 }
 
 a:focus-visible,
 .btn:focus-visible {
-    outline: 3px solid rgba($nm-naranja, .7);
+    outline: 3px solid rgba($nm-dorado, .7);
     outline-offset: 2px;
 }
 
@@ -115,11 +114,11 @@ a:focus-visible,
     font-weight: 600;
     letter-spacing: .16em;
     text-transform: uppercase;
-    color: $nm-naranja;
+    color: $nm-dorado;
 }
 
 .nm-eyebrow--marca {
-    color: $nm-morado;
+    color: $nm-azul;
 }
 
 .nm-chip {
@@ -131,13 +130,13 @@ a:focus-visible,
     font-weight: 600;
     letter-spacing: .06em;
     text-transform: uppercase;
-    background: rgba($nm-verde, .16);
-    color: $nm-verde-oscuro;
+    background: rgba($nm-azul, .1);
+    color: $nm-azul;
 }
 
 .nm-chip--maestria {
-    background: rgba($nm-morado, .12);
-    color: $nm-morado;
+    background: rgba($nm-dorado, .2);
+    color: $nm-dorado-oscuro;
 }
 
 .nm-chip--neutro {
@@ -153,13 +152,13 @@ a:focus-visible,
     border: 0;
     border-radius: 999px;
     font-weight: 600;
-    background: $nm-naranja;
-    color: $nm-morado-noche;
+    background: $nm-dorado;
+    color: $nm-azul-noche;
 
     &:hover,
     &:focus {
-        background: lighten($nm-naranja, 6%);
-        color: $nm-morado-noche;
+        background: lighten($nm-dorado, 6%);
+        color: $nm-azul-noche;
     }
 }
 
@@ -189,18 +188,18 @@ a:focus-visible,
     margin: 1rem 0 1.5rem;
     border-radius: var(--nm-radio);
     color: #fff;
-    background-color: $nm-morado-noche;
+    background-color: $nm-azul-noche;
     background-image: var(--nm-img);
     background-position: center 30%;
     background-size: cover;
 
-    // Velo morado para que el texto se lea sobre cualquier foto.
+    // Velo azul para que el texto se lea sobre cualquier foto.
     &::before {
         content: "";
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: linear-gradient(100deg, rgba($nm-morado-noche, .95) 0%, rgba($nm-morado-profundo, .85) 42%, rgba($nm-morado, .2) 100%);
+        background: linear-gradient(100deg, rgba($nm-azul-noche, .95) 0%, rgba($nm-azul-profundo, .85) 42%, rgba($nm-azul, .2) 100%);
     }
 
     @include media-breakpoint-up(lg) {
@@ -208,17 +207,27 @@ a:focus-visible,
     }
 }
 
-// El triángulo del logo del instituto, como trazo de fondo.
-.nm-hero__monte {
+// Sin foto subida: fondo azul con un brillo dorado suave en lugar de la foto.
+.nm-hero--sinfoto {
+    background-image: radial-gradient(70% 90% at 85% 15%, rgba($nm-dorado, .18) 0%, transparent 60%),
+        linear-gradient(120deg, $nm-azul-noche 0%, $nm-azul-profundo 50%, $nm-azul 100%);
+
+    &::before {
+        display: none;
+    }
+}
+
+// El monograma del logo en grande, como marca de agua a la derecha.
+.nm-hero__monograma {
     position: absolute;
-    right: -40px;
-    bottom: -30px;
+    top: 50%;
+    right: 4%;
     z-index: -1;
     width: 340px;
-    height: 300px;
-    opacity: .28;
-    background: linear-gradient(135deg, $nm-verde 0%, $nm-naranja 100%);
-    clip-path: polygon(evenodd, 50% 0%, 100% 100%, 0% 100%, 50% 0%, 50% 16%, 12% 93%, 88% 93%, 50% 16%);
+    height: 340px;
+    transform: translateY(-50%);
+    opacity: .12;
+    background: url([[pix:theme|monograma]]) center / contain no-repeat;
 
     @include media-breakpoint-down(md) {
         display: none;
@@ -291,8 +300,8 @@ a:focus-visible,
     flex: 0 0 46px;
     height: 46px;
     border-radius: 14px;
-    background: rgba($nm-morado, .09);
-    color: $nm-morado;
+    background: rgba($nm-azul, .09);
+    color: $nm-azul;
 
     svg {
         width: 22px;
@@ -304,7 +313,7 @@ a:focus-visible,
     margin: 0 0 .3rem;
     font-size: 1rem;
     font-weight: 600;
-    color: $nm-morado-profundo;
+    color: $nm-azul-profundo;
 }
 
 .nm-feature__text {
@@ -321,7 +330,7 @@ a:focus-visible,
         margin: 0;
         font-family: var(--nm-serif);
         font-size: clamp(1.5rem, calc(1.1rem + 1.2vw), 2.1rem);
-        color: $nm-morado-profundo;
+        color: $nm-azul-profundo;
     }
 }
 
@@ -362,7 +371,7 @@ a:focus-visible,
 .nm-program__media {
     position: relative;
     aspect-ratio: unquote("16 / 9");
-    background-color: $nm-morado-profundo;
+    background-color: $nm-azul-profundo;
     background-position: center;
     background-size: cover;
 
@@ -371,19 +380,19 @@ a:focus-visible,
         top: .85rem;
         left: .85rem;
         background: rgba(#fff, .94);
-        color: $nm-verde-oscuro;
+        color: $nm-azul;
     }
 
     .nm-chip--maestria {
-        color: $nm-morado;
+        color: $nm-dorado-oscuro;
     }
 }
 
 .nm-program__media--vacia {
     display: grid;
     place-items: center;
-    background-image: radial-gradient(120% 120% at 100% 0%, rgba($nm-verde, .45) 0%, transparent 50%),
-        linear-gradient(135deg, $nm-morado-profundo 0%, $nm-morado 100%);
+    background-image: radial-gradient(120% 120% at 100% 0%, rgba($nm-dorado, .35) 0%, transparent 50%),
+        linear-gradient(135deg, $nm-azul-profundo 0%, $nm-azul 100%);
 }
 
 .nm-program__inicial {
@@ -406,14 +415,14 @@ a:focus-visible,
     font-size: 1.05rem;
     font-weight: 600;
     line-height: 1.35;
-    color: $nm-morado-profundo;
+    color: $nm-azul-profundo;
 }
 
 .nm-program__meta {
     margin: 0;
     font-size: .8rem;
     font-weight: 500;
-    color: $nm-morado;
+    color: $nm-azul;
 }
 
 .nm-program__text {
@@ -447,7 +456,7 @@ a:focus-visible,
     padding: 2rem 1.5rem;
     border-radius: var(--nm-radio);
     color: #fff;
-    background: radial-gradient(90% 140% at 0% 100%, rgba($nm-verde, .22) 0%, transparent 55%), $nm-morado-profundo;
+    background: radial-gradient(90% 140% at 0% 100%, rgba($nm-dorado, .16) 0%, transparent 55%), $nm-azul-profundo;
 
     @include media-breakpoint-up(lg) {
         grid-template-columns: minmax(240px, 1fr) 2fr;
@@ -502,8 +511,8 @@ a:focus-visible,
     flex: 0 0 36px;
     height: 36px;
     border-radius: 10px;
-    background: rgba($nm-naranja, .18);
-    color: $nm-naranja;
+    background: rgba($nm-dorado, .18);
+    color: $nm-dorado;
 
     svg {
         width: 18px;
@@ -539,8 +548,8 @@ a:focus-visible,
     padding: 1.75rem 1.5rem;
     border-radius: var(--nm-radio);
     color: #fff;
-    background: radial-gradient(110% 140% at 100% 0%, rgba($nm-verde, .32) 0%, transparent 46%),
-        linear-gradient(120deg, $nm-morado-noche 0%, $nm-morado-profundo 45%, $nm-morado 100%);
+    background: radial-gradient(110% 140% at 100% 0%, rgba($nm-dorado, .22) 0%, transparent 46%),
+        linear-gradient(120deg, $nm-azul-noche 0%, $nm-azul-profundo 45%, $nm-azul 100%);
 
     @include media-breakpoint-up(lg) {
         grid-template-columns: 1.3fr 1fr;
@@ -558,7 +567,7 @@ a:focus-visible,
     color: #fff;
 
     span {
-        color: $nm-naranja;
+        color: $nm-dorado;
     }
 }
 
@@ -597,7 +606,7 @@ a:focus-visible,
     span {
         display: grid;
         flex: 0 0 22px;
-        color: $nm-naranja;
+        color: $nm-dorado;
     }
 
     svg {
@@ -626,7 +635,7 @@ a:focus-visible,
 .nm-course-hero__media {
     position: relative;
     min-height: 170px;
-    background-color: $nm-morado-profundo;
+    background-color: $nm-azul-profundo;
     background-position: center;
     background-size: cover;
 
@@ -634,7 +643,7 @@ a:focus-visible,
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, transparent 45%, rgba($nm-morado-noche, .35) 100%);
+        background: linear-gradient(180deg, transparent 45%, rgba($nm-azul-noche, .35) 100%);
     }
 }
 
@@ -645,8 +654,10 @@ a:focus-visible,
     gap: .55rem;
     padding: 1.5rem 1.75rem;
 
+    // Sobre blanco el dorado claro no se lee: se usa el dorado oscuro.
     .nm-eyebrow {
         margin-bottom: 0;
+        color: $nm-dorado-oscuro;
     }
 }
 
@@ -656,7 +667,7 @@ a:focus-visible,
     font-size: clamp(1.4rem, calc(1.1rem + 1vw), 2.05rem);
     font-weight: 600;
     line-height: 1.2;
-    color: $nm-morado-profundo;
+    color: $nm-azul-profundo;
     text-wrap: balance;
 }
 
@@ -677,7 +688,7 @@ a:focus-visible,
     svg {
         width: 16px;
         height: 16px;
-        color: $nm-morado;
+        color: $nm-azul;
     }
 }
 
@@ -694,7 +705,7 @@ a:focus-visible,
     color: $nm-gris;
 
     strong {
-        color: $nm-verde-oscuro;
+        color: $nm-azul;
         font-variant-numeric: tabular-nums;
     }
 }
@@ -710,7 +721,7 @@ a:focus-visible,
     width: var(--nm-progreso, 0%);
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, $nm-verde 0%, $nm-verde-oscuro 100%);
+    background: linear-gradient(90deg, $nm-dorado 0%, $nm-azul 100%);
 }
 
 // -----------------------------------------------------------------------------
@@ -721,7 +732,7 @@ a:focus-visible,
         position: relative;
         overflow: hidden;
         padding: 0;
-        background: $nm-morado-noche;
+        background: $nm-azul-noche;
     }
 
     .nm-login-panel {
@@ -732,11 +743,32 @@ a:focus-visible,
         justify-content: space-between;
         padding: 2.75rem 3.25rem;
         color: #fff;
-        background-color: $nm-morado-noche;
-        background-image: linear-gradient(160deg, rgba($nm-morado-noche, .93) 0%, rgba($nm-morado-profundo, .86) 55%, rgba($nm-morado, .55) 100%),
+        background-color: $nm-azul-noche;
+        background-image: linear-gradient(160deg, rgba($nm-azul-noche, .93) 0%, rgba($nm-azul-profundo, .86) 55%, rgba($nm-azul, .55) 100%),
             var(--nm-img);
         background-position: center;
         background-size: cover;
+        isolation: isolate;
+
+        // Monograma grande como marca de agua, abajo a la derecha.
+        &::after {
+            content: "";
+            position: absolute;
+            right: -8%;
+            bottom: -6%;
+            z-index: -1;
+            width: 70%;
+            aspect-ratio: 1;
+            opacity: .07;
+            background: url([[pix:theme|monograma]]) center / contain no-repeat;
+            pointer-events: none;
+        }
+    }
+
+    // Sin foto subida: solo el degradado azul (sin la capa de la foto).
+    .nm-login-panel--sinfoto {
+        background-image: radial-gradient(80% 60% at 100% 0%, rgba($nm-dorado, .16) 0%, transparent 60%),
+            linear-gradient(160deg, $nm-azul-noche 0%, $nm-azul-profundo 55%, $nm-azul 100%);
     }
 
     .nm-login-panel__brand {
@@ -769,7 +801,7 @@ a:focus-visible,
         color: rgba(#fff, .84);
 
         a {
-            color: $nm-naranja;
+            color: $nm-dorado;
         }
     }
 
@@ -792,8 +824,8 @@ a:focus-visible,
                 width: 8px;
                 height: 8px;
                 border-radius: 50%;
-                background: $nm-naranja;
-                box-shadow: 0 0 0 4px rgba($nm-naranja, .22);
+                background: $nm-dorado;
+                box-shadow: 0 0 0 4px rgba($nm-dorado, .22);
             }
         }
     }
@@ -814,7 +846,7 @@ a:focus-visible,
 
         h1 {
             font-family: var(--nm-serif);
-            color: $nm-morado-profundo;
+            color: $nm-azul-profundo;
         }
 
         .form-control {

@@ -25,19 +25,10 @@ use core\url;
  * por defecto del paquete de idioma. Los textos se escapan en las plantillas (no aceptan HTML).
  *
  * @package    theme_nemesis
- * @copyright  2026 IST Cumandá
+ * @copyright  2026 Nemesis & Unica
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class contenido {
-
-    /** Datos de contacto por defecto (los oficiales del instituto). */
-    private const CORREO = 'institutosuperiortecnologicocu@gmail.com';
-    /** Teléfono por defecto. */
-    private const TELEFONO = '+593 98 489 7818';
-    /** WhatsApp por defecto (solo números, con código de país). */
-    private const WHATSAPP = '593984897818';
-    /** Dirección por defecto. */
-    private const DIRECCION = 'Barrio Los Artesanos, Av. 10 de Agosto, vía Suncamal — Cumandá, Chimborazo';
 
     /**
      * Lo que necesita el layout "drawers" de la página actual. Vacío si la página no tiene diseño propio.
@@ -71,20 +62,21 @@ class contenido {
      * @return array
      */
     public static function login($theme, $output): array {
+        // Foto del login; si no hay, la de la portada; si tampoco hay, fondo azul con el monograma.
         $imagen = $theme->setting_file_url('loginbackgroundimage', 'loginbackgroundimage')
-            ?: $output->image_url('hero', 'theme')->out(false);
+            ?: $theme->setting_file_url('heroimage', 'heroimage');
 
         $puntos = [];
         foreach (self::beneficios($theme) as $beneficio) {
             $puntos[] = $beneficio['titulo'];
         }
-        $logo = $output->get_logo_url();
 
         return [
             'titulo' => self::ajuste($theme, 'logintitulo', get_string('def_logintitulo', 'theme_nemesis')),
             'texto' => self::ajuste($theme, 'logintexto', get_string('def_logintexto', 'theme_nemesis')),
-            'imagen' => $imagen,
-            'logo' => $logo ? $logo->out(false) : $output->image_url('logo', 'theme')->out(false),
+            'imagen' => (string) $imagen,
+            // El panel es oscuro: siempre el monograma en blanco del tema.
+            'logo' => $output->image_url('monograma', 'theme')->out(false),
             'puntos' => $puntos,
             'anio' => date('Y'),
         ];
@@ -98,8 +90,8 @@ class contenido {
      * @return array
      */
     private static function portada($theme, $output): array {
-        $imagen = $theme->setting_file_url('heroimage', 'heroimage')
-            ?: $output->image_url('hero', 'theme')->out(false);
+        // Sin foto subida, la presentación usa el fondo azul con el monograma.
+        $imagen = (string) $theme->setting_file_url('heroimage', 'heroimage');
 
         $programas = self::programas($theme);
         $contacto = self::contacto($theme);
@@ -177,18 +169,17 @@ class contenido {
 
     /**
      * Datos de contacto con sus enlaces (correo, teléfono, WhatsApp, dirección, horario).
+     * Solo se muestran los que estén escritos en la configuración; sin ninguno, no hay franja.
      *
      * @param \theme_config $theme
      * @return array
      */
     private static function contacto($theme): array {
-        // Vacío = dato oficial del instituto; "-" = no mostrar ese dato.
-        $oculto = fn(string $valor): string => $valor === '-' ? '' : $valor;
-        $correo = $oculto(self::ajuste($theme, 'contactocorreo', self::CORREO));
-        $telefono = $oculto(self::ajuste($theme, 'contactotelefono', self::TELEFONO));
-        $whatsapp = preg_replace('/\D+/', '', $oculto(self::ajuste($theme, 'contactowhatsapp', self::WHATSAPP)));
-        $direccion = $oculto(self::ajuste($theme, 'contactodireccion', self::DIRECCION));
-        $horario = $oculto(self::ajuste($theme, 'contactohorario'));
+        $correo = self::ajuste($theme, 'contactocorreo');
+        $telefono = self::ajuste($theme, 'contactotelefono');
+        $whatsapp = preg_replace('/\D+/', '', self::ajuste($theme, 'contactowhatsapp'));
+        $direccion = self::ajuste($theme, 'contactodireccion');
+        $horario = self::ajuste($theme, 'contactohorario');
 
         $items = [];
         if ($correo !== '' && validate_email($correo)) {

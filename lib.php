@@ -18,7 +18,7 @@
  * Tema nemesis: funciones del tema.
  *
  * @package    theme_nemesis
- * @copyright  2026 IST Cumandá
+ * @copyright  2026 Nemesis & Unica
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -67,7 +67,7 @@ function theme_nemesis_get_main_scss_content($theme) {
 function theme_nemesis_get_pre_scss($theme) {
     $scss = file_get_contents(__DIR__ . '/scss/pre.scss');
 
-    // Color principal elegido en la configuración (si se dejó vacío, queda el morado del ISTC).
+    // Color principal elegido en la configuración (si se dejó vacío, queda el azul marino del logo).
     if (!empty($theme->settings->brandcolor)) {
         $scss .= '$primary: ' . $theme->settings->brandcolor . ";\n";
     }

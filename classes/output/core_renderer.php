@@ -17,12 +17,12 @@
 namespace theme_nemesis\output;
 
 /**
- * Renderer del tema: igual que Boost, pero con el logo del IST Cumandá por defecto.
+ * Renderer del tema: igual que Boost, pero con el logo de Nemesis & Unica por defecto.
  *
  * Si en "Apariencia > Logos" se sube otro logo, se usa ese; si no, el que trae el tema.
  *
  * @package    theme_nemesis
- * @copyright  2026 IST Cumandá
+ * @copyright  2026 Nemesis & Unica
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class core_renderer extends \theme_boost\output\core_renderer {

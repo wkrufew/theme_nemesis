@@ -18,7 +18,7 @@
  * Tema nemesis: textos en español.
  *
  * @package    theme_nemesis
- * @copyright  2026 IST Cumandá
+ * @copyright  2026 Nemesis & Unica
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -34,15 +34,15 @@ $string['beneficiosaria'] = 'Por qué estudiar con nosotros';
 $string['beneficiotexto'] = 'Texto';
 $string['beneficiotitulo'] = 'Título';
 $string['brandcolor'] = 'Color principal';
-$string['brandcolor_desc'] = 'Color de botones y enlaces. Vacío = morado oficial del IST Cumandá (#774884).';
-$string['choosereadme'] = 'Tema del IST Cumandá para licenciaturas y maestrías: elegante y académico, con la marca del instituto. Basado en Boost.';
+$string['brandcolor_desc'] = 'Color de botones y enlaces. Vacío = azul marino de la marca (#063370).';
+$string['choosereadme'] = 'Tema de Nemesis & Unica para licenciaturas y maestrías: elegante y académico, en azul marino y dorado. Basado en Boost.';
 $string['configtitle'] = 'Nemesis';
 $string['contactoeyebrow'] = 'Contacto';
 $string['contactohorario_desc'] = 'Por ejemplo: Lunes a viernes, 08:00 a 17:00. Vacío = no se muestra.';
 $string['contactotexto'] = 'Texto de la franja de contacto';
 $string['contactotitulo'] = 'Título de la franja de contacto';
-$string['contactovacio'] = 'Vacío = dato oficial del instituto. Escribe un guion (-) para no mostrarlo.';
-$string['contactowhatsapp_desc'] = 'Número con código de país, solo dígitos (ej. 593984897818). Vacío = número oficial; un guion (-) lo oculta.';
+$string['contactovacio'] = 'Vacío = no se muestra.';
+$string['contactowhatsapp_desc'] = 'Número con código de país, solo dígitos (ej. 593991234567). Vacío = no se muestra.';
 $string['correo'] = 'Correo';
 $string['cursosactivos'] = 'Tienes {$a} cursos activos. ¡Sigue avanzando!';
 $string['def_beneficio1texto'] = 'Accede a tus clases, materiales y grabaciones las 24 horas, desde cualquier dispositivo.';
@@ -55,22 +55,22 @@ $string['def_contactotexto'] = 'Escríbenos o visítanos: te ayudamos con tu ing
 $string['def_contactotitulo'] = '¿Tienes preguntas?';
 $string['def_heroboton'] = 'Ingresar al aula virtual';
 $string['def_heroetiqueta'] = 'Licenciaturas y Maestrías';
-$string['def_herosubtitulo'] = 'Tus clases, recursos y evaluaciones en un solo lugar, con el respaldo del Instituto Superior Tecnológico Cumandá.';
+$string['def_herosubtitulo'] = 'Tus clases, recursos y evaluaciones en un solo lugar, disponibles cuando los necesites.';
 $string['def_herotitulo'] = 'Educación superior con visión de futuro';
-$string['def_logintexto'] = 'Licenciaturas y maestrías del Instituto Superior Tecnológico Cumandá. Ingresa con tu usuario y contraseña.';
+$string['def_logintexto'] = 'Licenciaturas y maestrías de Nemesis & Unica. Ingresa con tu usuario y contraseña.';
 $string['def_logintitulo'] = 'Bienvenido a tu aula virtual';
 $string['direccion'] = 'Dirección';
 $string['escribenos'] = 'Escríbenos por WhatsApp';
 $string['heroboton'] = 'Texto del botón de ingreso';
 $string['heroetiqueta'] = 'Rótulo sobre el título';
 $string['heroimage'] = 'Imagen de la portada';
-$string['heroimage_desc'] = 'Foto de fondo de la presentación en la portada (recomendado 1600×900 o más). Vacío = foto de graduación del instituto.';
+$string['heroimage_desc'] = 'Foto de fondo de la presentación en la portada (recomendado 1600×900 o más). Vacío = fondo azul con el monograma.';
 $string['herosubtitulo'] = 'Texto de presentación';
 $string['herotitulo'] = 'Título principal';
 $string['horario'] = 'Horario de atención';
 $string['irmiarea'] = 'Ir a mi área';
 $string['loginbackgroundimage'] = 'Imagen del inicio de sesión';
-$string['loginbackgroundimage_desc'] = 'Foto de fondo del panel de bienvenida del inicio de sesión. Vacío = la misma foto de la portada.';
+$string['loginbackgroundimage_desc'] = 'Foto de fondo del panel de bienvenida del inicio de sesión. Vacío = la foto de la portada; si tampoco hay, fondo azul con el monograma.';
 $string['logintexto'] = 'Texto de bienvenida';
 $string['logintitulo'] = 'Título de bienvenida';
 $string['masinformacion'] = 'Más información';
@@ -81,7 +81,7 @@ $string['programaduracion'] = 'Duración';
 $string['programaduracion_desc'] = 'Por ejemplo: 4 años, 2 años.';
 $string['programaencabezado'] = 'Programa {$a}';
 $string['programaenlace'] = 'Enlace "Más información"';
-$string['programaenlace_desc'] = 'Opcional. Por ejemplo, la página del programa en el sitio web del instituto.';
+$string['programaenlace_desc'] = 'Opcional. Por ejemplo, la página del programa en su sitio web.';
 $string['programaimagen'] = 'Imagen';
 $string['programaimagen_desc'] = 'Opcional (recomendado 800×450). Sin imagen se muestra un fondo con la inicial del programa.';
 $string['programamodalidad'] = 'Modalidad';

@@ -21,7 +21,7 @@ defined('MOODLE_INTERNAL') || die();
  * (plantilla core/login_panel del tema).
  *
  * @package   theme_nemesis
- * @copyright 2016 Damyon Wiese (Boost), 2026 IST Cumandá
+ * @copyright 2016 Damyon Wiese (Boost), 2026 Nemesis & Unica
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

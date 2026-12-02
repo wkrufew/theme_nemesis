@@ -19,7 +19,7 @@
  * y la cabecera del curso (ver theme_nemesis\local\contenido).
  *
  * @package   theme_nemesis
- * @copyright 2021 Bas Brands (Boost), 2026 IST Cumandá
+ * @copyright 2021 Bas Brands (Boost), 2026 Nemesis & Unica
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
