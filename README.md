@@ -26,11 +26,30 @@ classes/output/core_renderer.php   Logo de la marca por defecto
 layout/drawers.php, layout/login.php   Copias de Boost 5.3 con lo mínimo agregado
 templates/                         drawers (copia de Boost), portada, portada_contacto, tablero, curso
 templates/core/login_panel.mustache  Panel izquierdo del inicio de sesión
+templates/core/email_html.mustache   Marco con la marca para todos los correos en HTML
 scss/pre.scss                      Variables de marca
 scss/nemesis.scss                  Diseño
 fonts/                             Poppins y Playfair Display (licencia SIL OFL 1.1)
 pix/                               Logo azul, monograma blanco (fondos oscuros) y captura del tema
 lang/es, lang/en                   Textos
+```
+
+## Correos
+
+`templates/core/email_html.mustache` envuelve **todos** los correos en HTML que envía Moodle: encabezado azul con el monograma, cuerpo en tarjeta blanca, botón "Ir a la plataforma" y pie. El cuerpo lo sigue armando Moodle (o el módulo que envía el correo).
+
+El **texto** del correo de credenciales no está en el tema: se cambia en **Administración del sitio > Idioma > Personalización del idioma > Español (es) > core (moodle.php)**. Va en una sola línea, porque Moodle convierte cada salto de línea en un `<br>`.
+
+- `newusernewpasswordsubj` (asunto; Moodle le antepone el nombre del sitio):
+
+```
+Tus datos de acceso
+```
+
+- `newusernewpasswordtext` (cuerpo):
+
+```
+<p>Hola, <strong>{$a->firstname}</strong>:</p><p>Te damos la bienvenida a <strong>{$a->sitename}</strong>. Ya creamos tu cuenta en el aula virtual y estos son tus datos de acceso:</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 4px 0 20px; background-color: #F5F7FA; border: 1px solid #E1E6EE; border-left: 4px solid #C9A24B; border-radius: 10px;"><tr><td style="padding: 16px 20px; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 2; color: #1B2433;"><span style="color: #5C6577;">Usuario:</span> <strong style="font-family: Consolas, 'Courier New', monospace; font-size: 16px; color: #063370;">{$a->username}</strong><br><span style="color: #5C6577;">Contraseña temporal:</span> <strong style="font-family: Consolas, 'Courier New', monospace; font-size: 16px; color: #063370;">{$a->newpassword}</strong></td></tr></table><p>Por tu seguridad, la primera vez que ingreses te pediremos cambiar esta contraseña por una que solo tú conozcas.</p><p><a href="{$a->link}">Ingresa aquí a {$a->sitename}</a></p><p style="font-size: 13px; color: #5C6577;">Si el enlace no funciona, copia esta dirección en tu navegador: {$a->link}</p><p>Saludos,<br>{$a->signoff}</p>
 ```
 
 ## Instalación en el servidor

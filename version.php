@@ -25,9 +25,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_nemesis';
-$plugin->version   = 2026120201;
+$plugin->version   = 2026120202;
 $plugin->requires  = 2026100500; // Moodle 5.3.
-$plugin->release   = '1.1.0';
+$plugin->release   = '1.2.0';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->dependencies = [
     'theme_boost' => 2026100500,

@@ -44,6 +44,8 @@ $string['contactotitulo'] = 'Contact band title';
 $string['contactovacio'] = 'Empty = not shown.';
 $string['contactowhatsapp_desc'] = 'Number with country code, digits only (e.g. 593991234567). Empty = not shown.';
 $string['correo'] = 'Email';
+$string['correoboton'] = 'Go to the platform';
+$string['correopie'] = 'You are receiving this email because you have an account at {$a}.';
 $string['cursosactivos'] = 'You have {$a} active courses. Keep going!';
 $string['def_beneficio1texto'] = 'Access your classes, materials and recordings 24 hours a day, from any device.';
 $string['def_beneficio1titulo'] = 'Learn at your own pace';

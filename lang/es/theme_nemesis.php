@@ -44,6 +44,8 @@ $string['contactotitulo'] = 'Título de la franja de contacto';
 $string['contactovacio'] = 'Vacío = no se muestra.';
 $string['contactowhatsapp_desc'] = 'Número con código de país, solo dígitos (ej. 593991234567). Vacío = no se muestra.';
 $string['correo'] = 'Correo';
+$string['correoboton'] = 'Ir a la plataforma';
+$string['correopie'] = 'Recibes este correo porque tienes una cuenta en {$a}.';
 $string['cursosactivos'] = 'Tienes {$a} cursos activos. ¡Sigue avanzando!';
 $string['def_beneficio1texto'] = 'Accede a tus clases, materiales y grabaciones las 24 horas, desde cualquier dispositivo.';
 $string['def_beneficio1titulo'] = 'Aprende a tu ritmo';
